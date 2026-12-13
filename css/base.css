@@ -1,0 +1,58 @@
+/* =========================================================
+   BASE: colores, letra y partes que se repiten en todas
+   las páginas (barra de arriba, contenedor, palabras
+   resaltadas). Acá se cambian los colores de TODO el sitio.
+   ========================================================= */
+
+:root {
+  --fondo: #232527;
+  --barra: #191a1c;
+  --panel: #393b3d;
+  --panel-oscuro: #2b2d2f;
+  --texto: #ffffff;
+  --texto-suave: #bdbebe;
+  --azul: #335fff;
+  --verde: #00b06f;
+  --amarillo: #ffc83d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family: "Builder Sans", "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* Barra de arriba */
+.barra {
+  background-color: var(--barra);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-weight: 700;
+}
+.barra .nombre { font-size: 20px; letter-spacing: 0.02em; }
+.barra a { color: var(--texto-suave); text-decoration: none; font-size: 16px; }
+.barra a:hover { color: var(--texto); }
+
+.contenedor {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+/* Palabras que resaltan */
+mark {
+  background-color: var(--azul);
+  color: #ffffff;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 6px;
+}
+
+strong { color: var(--amarillo); font-weight: 800; }
