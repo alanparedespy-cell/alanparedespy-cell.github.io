@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis jugadores favoritos</title>
+
+  <!-- Estilos: están en la carpeta css/ (un nivel más arriba, por eso el ../) -->
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/fondo.css">
+  <link rel="stylesheet" href="../css/jugadores.css">
+</head>
+<body>
+
+  <!-- Fondo animado -->
+  <div class="fondo-animado" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <nav class="barra">
+    <span class="nombre">Benja</span>
+    <a href="../index.html">Inicio</a>
+    <a href="jugadores.html">Jugadores</a>
+  </nav>
+
+  <main class="contenedor">
+
+    <h1>Mis <mark>jugadores</mark> favoritos</h1>
+    <p class="subtitulo">Los que más me gustan de todos</p>
+
+    <!--
+      Para agregar un jugador, copiá un bloque <li>, cambiá el número,
+      el nombre y el equipo, y poné su foto en la carpeta img/jugadores/.
+    -->
+    <ul class="jugadores">
+      <li>
+        <div class="numero">10<img src="../img/jugadores/messi.jpg" alt="Lionel Messi" onerror="this.remove()"></div>
+        <div class="texto">Lionel Messi <span class="equipo">Argentina</span></div>
+      </li>
+      <li>
+        <div class="numero">19<img src="../img/jugadores/yamal.jpg" alt="Lamine Yamal" onerror="this.remove()"></div>
+        <div class="texto">Lamine Yamal <span class="equipo">España</span></div>
+      </li>
+      <li>
+        <div class="numero">10<img src="../img/jugadores/bellingham.jpg" alt="Jude Bellingham" onerror="this.remove()"></div>
+        <div class="texto">Jude Bellingham <span class="equipo">Inglaterra</span></div>
+      </li>
+      <li>
+        <div class="numero">10<img src="../img/jugadores/neymar.jpg" alt="Neymar" onerror="this.remove()"></div>
+        <div class="texto">Neymar <span class="equipo">Brasil</span></div>
+      </li>
+      <li>
+        <div class="numero">10<img src="../img/jugadores/kaka.jpg" alt="Kaká" onerror="this.remove()"></div>
+        <div class="texto">Kaká <span class="equipo">Brasil</span></div>
+      </li>
+    </ul>
+
+    <a class="volver" href="../index.html">← Volver al inicio</a>
+
+  </main>
+</body>
+</html>
