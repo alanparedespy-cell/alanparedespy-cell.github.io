@@ -6,39 +6,191 @@
   <title>La página de Benja</title>
   <style>
     /* Acá se cambian los colores y la letra */
+    :root {
+      --fondo: #232527;
+      --barra: #191a1c;
+      --panel: #393b3d;
+      --panel-oscuro: #2b2d2f;
+      --texto: #ffffff;
+      --texto-suave: #bdbebe;
+      --azul: #335fff;
+      --verde: #00b06f;
+      --amarillo: #ffc83d;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: Arial, sans-serif;
-      background-color: #47C991;
-    
+      margin: 0;
+      background-color: var(--fondo);
+      color: var(--texto);
+      font-family: "Builder Sans", "Source Sans 3", "Segoe UI", Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+    }
 
+    /* Barra de arriba */
+    .barra {
+      background-color: var(--barra);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-weight: 700;
+    }
+    .barra .nombre { font-size: 20px; letter-spacing: 0.02em; }
+    .barra a { color: var(--texto-suave); text-decoration: none; font-size: 16px; }
 
+    .contenedor {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
 
+    /* Perfil */
+    .perfil {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      background-color: var(--panel);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
 
-      color: #17213a;
-      max-width: 600px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }img { max-width: 100%; border-radius: 12px; }
-    h1 { color: #2457d6; }
+    /* Avatar hecho con bloques */
+    .avatar {
+      width: 96px;
+      height: 120px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .avatar span { position: absolute; display: block; border-radius: 4px; }
+    .cabeza  { width: 44px; height: 44px; left: 26px; top: 0;   background: var(--amarillo); }
+    .torso   { width: 56px; height: 48px; left: 20px; top: 48px; background: var(--azul); }
+    .brazo-i { width: 18px; height: 48px; left: 0;    top: 48px; background: var(--amarillo); }
+    .brazo-d { width: 18px; height: 48px; left: 78px; top: 48px; background: var(--amarillo); }
+    .pierna-i{ width: 26px; height: 24px; left: 20px; top: 98px; background: var(--verde); }
+    .pierna-d{ width: 26px; height: 24px; left: 50px; top: 98px; background: var(--verde); }
+
+    h1 {
+      margin: 0;
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .estado {
+      margin: 6px 0 0;
+      color: var(--texto-suave);
+    }
+    .estado::before {
+      content: "";
+      display: inline-block;
+      width: 10px; height: 10px;
+      margin-right: 8px;
+      border-radius: 50%;
+      background: var(--verde);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    /* Tarjetas de "juegos" */
+    .grilla {
+      list-style: none;
+      margin: 0 0 32px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .grilla li {
+      background-color: var(--panel);
+      border-radius: 12px;
+      overflow: hidden;
+      font-weight: 700;
+    }
+    .grilla .icono {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+    }
+    .grilla li:nth-child(1) .icono { background: var(--azul); }
+    .grilla li:nth-child(2) .icono { background: var(--verde); }
+    .grilla li:nth-child(3) .icono { background: #e8590c; }
+    .grilla li:nth-child(4) .icono { background: #7b3fe4; }
+    .grilla li:nth-child(5) .icono { background: #d62828; }
+    .grilla .texto { padding: 12px 14px; }
+
+    /* Palabras que resaltan */
+    mark {
+      background-color: var(--azul);
+      color: #ffffff;
+      font-weight: 800;
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
+
+    strong { color: var(--amarillo); font-weight: 800; }
+
+    .foto {
+      background-color: var(--panel);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .foto img {
+      display: block;
+      width: 100%;
+      border-radius: 8px;
+    }
   </style>
 </head>
 <body>
 
-  <!-- El título principal -->
-  <h2>Hola, soy Benja</h2>
+  <nav class="barra">
+    <span class="nombre">Benja</span>
+    <a href="#">Inicio</a>
+    <a href="#">Me gusta</a>
+    <a href="#">Foto</a>
+  </nav>
 
-  <!-- Un párrafo -->
-  <h2>Esta es mi primera página web.</h2>
+  <main class="contenedor">
 
-  <!-- Un subtítulo y una lista -->
-  <h2>Cosas que me gustan</h2>
-  <ul>
-    <li>Jugar Roblox 
-    <li>me  gusta jugar futbol
-    <li>me gusta la hamburguesa
-    <li>me gusta los gatos
-    <li>me gusta spiderman</li>
-    <img src="Messi.jpg" alt="La pulgita">
-  </ul>
+    <!-- Perfil -->
+    <section class="perfil">
+      <div class="avatar">
+        <span class="cabeza"></span>
+        <span class="torso"></span>
+        <span class="brazo-i"></span>
+        <span class="brazo-d"></span>
+        <span class="pierna-i"></span>
+        <span class="pierna-d"></span>
+      </div>
+      <div>
+        <h1>Hola, soy <mark>Benja</mark></h1>
+        <p class="estado">Esta es mi <strong>primera página web</strong></p>
+      </div>
+    </section>
+
+    <!-- Lista -->
+    <h2>Cosas que me gustan</h2>
+    <ul class="grilla">
+      <li><div class="icono">🎮</div><div class="texto">Jugar <mark>Roblox</mark></div></li>
+      <li><div class="icono">⚽</div><div class="texto">Jugar <mark>fútbol</mark></div></li>
+      <li><div class="icono">🍔</div><div class="texto">La <mark>hamburguesa</mark></div></li>
+      <li><div class="icono">🐱</div><div class="texto">Los <mark>gatos</mark></div></li>
+      <li><div class="icono">🕷️</div><div class="texto"><mark>Spiderman</mark></div></li>
+    </ul>
+
+    <div class="foto">
+      <img src="Messi.jpg" alt="La pulgita">
+    </div>
+
+  </main>
 </body>
 </html>
