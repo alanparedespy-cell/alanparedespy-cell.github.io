@@ -4,223 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La página de Benja</title>
-  <style>
-    /* Acá se cambian los colores y la letra */
-    :root {
-      --fondo: #232527;
-      --barra: #191a1c;
-      --panel: #393b3d;
-      --panel-oscuro: #2b2d2f;
-      --texto: #ffffff;
-      --texto-suave: #bdbebe;
-      --azul: #335fff;
-      --verde: #00b06f;
-      --amarillo: #ffc83d;
-    }
 
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background-color: var(--fondo);
-      color: var(--texto);
-      font-family: "Builder Sans", "Source Sans 3", "Segoe UI", Arial, sans-serif;
-      font-size: 18px;
-      line-height: 1.5;
-    }
-
-    /* Barra de arriba */
-    .barra {
-      background-color: var(--barra);
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-weight: 700;
-    }
-    .barra .nombre { font-size: 20px; letter-spacing: 0.02em; }
-    .barra a { color: var(--texto-suave); text-decoration: none; font-size: 16px; }
-
-    .contenedor {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 32px 20px 60px;
-    }
-
-    /* Perfil */
-    .perfil {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      background-color: var(--panel);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 32px;
-    }
-
-    /* Avatar hecho con bloques */
-    .avatar {
-      width: 96px;
-      height: 120px;
-      position: relative;
-      flex-shrink: 0;
-    }
-    .avatar span { position: absolute; display: block; border-radius: 4px; }
-    .cabeza  { width: 44px; height: 44px; left: 26px; top: 0;   background: var(--amarillo); }
-    .torso   { width: 56px; height: 48px; left: 20px; top: 48px; background: var(--azul); }
-    .brazo-i { width: 18px; height: 48px; left: 0;    top: 48px; background: var(--amarillo); }
-    .brazo-d { width: 18px; height: 48px; left: 78px; top: 48px; background: var(--amarillo); }
-    .pierna-i{ width: 26px; height: 24px; left: 20px; top: 98px; background: var(--verde); }
-    .pierna-d{ width: 26px; height: 24px; left: 50px; top: 98px; background: var(--verde); }
-
-    h1 {
-      margin: 0;
-      font-size: 36px;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-    .estado {
-      margin: 6px 0 0;
-      color: var(--texto-suave);
-    }
-    .estado::before {
-      content: "";
-      display: inline-block;
-      width: 10px; height: 10px;
-      margin-right: 8px;
-      border-radius: 50%;
-      background: var(--verde);
-    }
-
-    h2 {
-      margin: 0 0 16px;
-      font-size: 24px;
-      font-weight: 800;
-    }
-
-    /* Tarjetas de "juegos" */
-    .grilla {
-      list-style: none;
-      margin: 0 0 32px;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 16px;
-    }
-    .grilla li {
-      background-color: var(--panel);
-      border-radius: 12px;
-      overflow: hidden;
-      font-weight: 700;
-    }
-    .grilla .icono {
-      height: 110px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 52px;
-    }
-    .grilla li:nth-child(1) .icono { background: var(--azul); }
-    .grilla li:nth-child(2) .icono { background: var(--verde); }
-    .grilla li:nth-child(3) .icono { background: #e8590c; }
-    .grilla li:nth-child(4) .icono { background: #7b3fe4; }
-    .grilla li:nth-child(5) .icono { background: #d62828; }
-    .grilla .texto { padding: 12px 14px; }
-
-    /* Palabras que resaltan */
-    mark {
-      background-color: var(--azul);
-      color: #ffffff;
-      font-weight: 800;
-      padding: 1px 8px;
-      border-radius: 6px;
-    }
-
-    strong { color: var(--amarillo); font-weight: 800; }
-
-    .foto {
-      background-color: var(--panel);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .foto img {
-      display: block;
-      width: 100%;
-      border-radius: 8px;
-    }
-
-    /* Fondo animado: bloques que suben flotando */
-    .fondo-animado {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-      background: linear-gradient(135deg, #1d2a6b, #5b2a86, #0b6e5a, #8a3a0f, #1d2a6b);
-      background-size: 400% 400%;
-      animation: colores 18s ease-in-out infinite;
-    }
-    @keyframes colores {
-      0%   { background-position: 0% 50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    .fondo-animado span {
-      position: absolute;
-      bottom: -80px;
-      width: 40px;
-      height: 40px;
-      border-radius: 6px;
-      opacity: 0.75;
-      animation: subir 14s linear infinite;
-    }
-    /* Cada bloque: posición, tamaño, color y velocidad distintos */
-    .fondo-animado span:nth-child(1)  { left: 5%;  width: 30px; height: 30px; background: var(--azul);     animation-duration: 12s; animation-delay: 0s; }
-    .fondo-animado span:nth-child(2)  { left: 15%; width: 56px; height: 56px; background: var(--verde);    animation-duration: 18s; animation-delay: 3s; }
-    .fondo-animado span:nth-child(3)  { left: 27%; width: 36px; height: 36px; background: var(--amarillo); animation-duration: 14s; animation-delay: 7s; }
-    .fondo-animado span:nth-child(4)  { left: 38%; width: 48px; height: 48px; background: #e8590c;          animation-duration: 20s; animation-delay: 1s; }
-    .fondo-animado span:nth-child(5)  { left: 50%; width: 28px; height: 28px; background: #7b3fe4;          animation-duration: 11s; animation-delay: 5s; }
-    .fondo-animado span:nth-child(6)  { left: 61%; width: 60px; height: 60px; background: var(--azul);     animation-duration: 22s; animation-delay: 9s; }
-    .fondo-animado span:nth-child(7)  { left: 72%; width: 34px; height: 34px; background: #d62828;          animation-duration: 15s; animation-delay: 2s; }
-    .fondo-animado span:nth-child(8)  { left: 82%; width: 44px; height: 44px; background: var(--verde);    animation-duration: 17s; animation-delay: 6s; }
-    .fondo-animado span:nth-child(9)  { left: 91%; width: 26px; height: 26px; background: var(--amarillo); animation-duration: 13s; animation-delay: 4s; }
-    .fondo-animado span:nth-child(10) { left: 44%; width: 22px; height: 22px; background: #00d4ff;          animation-duration: 10s; animation-delay: 8s; }
-    .fondo-animado span:nth-child(11) { left: 9%;  width: 42px; height: 42px; background: #ff4fa3;          animation-duration: 16s; animation-delay: 10s; }
-    .fondo-animado span:nth-child(12) { left: 21%; width: 24px; height: 24px; background: #00d4ff;          animation-duration: 9s;  animation-delay: 2s; }
-    .fondo-animado span:nth-child(13) { left: 33%; width: 52px; height: 52px; background: #ff4fa3;          animation-duration: 19s; animation-delay: 12s; }
-    .fondo-animado span:nth-child(14) { left: 56%; width: 38px; height: 38px; background: #e8590c;          animation-duration: 13s; animation-delay: 6s; }
-    .fondo-animado span:nth-child(15) { left: 67%; width: 26px; height: 26px; background: var(--amarillo); animation-duration: 11s; animation-delay: 0s; }
-    .fondo-animado span:nth-child(16) { left: 77%; width: 58px; height: 58px; background: #7b3fe4;          animation-duration: 21s; animation-delay: 4s; }
-    .fondo-animado span:nth-child(17) { left: 87%; width: 32px; height: 32px; background: #00d4ff;          animation-duration: 12s; animation-delay: 9s; }
-    .fondo-animado span:nth-child(18) { left: 97%; width: 40px; height: 40px; background: #ff4fa3;          animation-duration: 15s; animation-delay: 7s; }
-
-    @keyframes subir {
-      0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
-      10%  { opacity: 0.75; }
-      90%  { opacity: 0.75; }
-      100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
-    }
-
-    /* Si la persona prefiere menos movimiento, se frena la animación */
-    @media (prefers-reduced-motion: reduce) {
-      .fondo-animado span { animation: none; opacity: 0.2; bottom: 20%; }
-    }
-  </style>
+  <!-- Estilos: cada archivo está en la carpeta css/ -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/fondo.css">
+  <link rel="stylesheet" href="css/inicio.css">
 </head>
 <body>
 
   <!-- Fondo animado -->
   <div class="fondo-animado" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
   </div>
 
   <nav class="barra">
     <span class="nombre">Benja</span>
-    <a href="#">Inicio</a>
-    <a href="#">Me gusta</a>
-    <a href="#">Foto</a>
+    <a href="index.html">Inicio</a>
+    <a href="paginas/jugadores.html">Jugadores</a>
   </nav>
 
   <main class="contenedor">
@@ -245,15 +47,11 @@
     <h2>Cosas que me gustan</h2>
     <ul class="grilla">
       <li><div class="icono">🎮</div><div class="texto">Jugar <mark>Roblox</mark></div></li>
-      <li><div class="icono">⚽</div><div class="texto">Jugar <mark>fútbol</mark></div></li>
+      <li><a class="enlace" href="paginas/jugadores.html"><div class="icono">⚽</div><div class="texto">Jugar <mark>fútbol</mark></div></a></li>
       <li><div class="icono">🍔</div><div class="texto">La <mark>hamburguesa</mark></div></li>
       <li><div class="icono">🐱</div><div class="texto">Los <mark>gatos</mark></div></li>
       <li><div class="icono">🕷️</div><div class="texto"><mark>Spiderman</mark></div></li>
     </ul>
-
-    <div class="foto">
-      <img src="Messi.jpg" alt="La pulgita">
-    </div>
 
   </main>
 </body>
