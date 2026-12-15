@@ -59,7 +59,11 @@
     <mark onclick="mostrarTop5()" style="cursor:pointer; position:relative; z-index:9999; display:inline-block;">Spiderman</mark>
   </div>
 </li>
-    </ul>
+  <a class="enlace" href="#top5" onclick="mostrarTop5(event)">
+    <div class="icono">🕷️</div>
+    <div class="texto"><mark>Spiderman</mark></div>
+  </a>
+</li>
 
   </main>
 
@@ -74,7 +78,8 @@
 </div>
 
 <script>
-function mostrarTop5() {
+function mostrarTop5(event) {
+  event.preventDefault();
   document.getElementById("top5").style.display = "block";
 }
 </script>
