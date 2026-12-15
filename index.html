@@ -10,7 +10,10 @@
   <link rel="stylesheet" href="css/fondo.css">
   <link rel="stylesheet" href="css/inicio.css">
 </head>
-<body>
+
+  
+  
+ 
 
   <!-- Fondo animado -->
   <div class="fondo-animado" aria-hidden="true">
@@ -50,9 +53,32 @@
       <li><a class="enlace" href="paginas/jugadores.html"><div class="icono">⚽</div><div class="texto">Jugar <mark>fútbol</mark></div></a></li>
       <li><div class="icono">🍔</div><div class="texto">La <mark>hamburguesa</mark></div></li>
       <li><div class="icono">🐱</div><div class="texto">Los <mark>gatos</mark></div></li>
-      <li><div class="icono">🕷️</div><div class="texto"><mark>Spiderman</mark></div></li>
+      <li>
+  <div class="icono">🕷️</div>
+  <div class="texto">
+    <mark onclick="mostrarTop5()" style="cursor:pointer;">Spiderman</mark>
+  </div>
+</li>
     </ul>
 
-  </main>
-</body>
-</html>
+  </main><div id="top5" style="display:none; padding:20px; text-align:center;">
+  <h1>🏆 Mi Top 5 mejores superhéroes</h1>
+
+  <h2>1. Spider-Man</h2>
+  <h2>2. Flash</h2>
+  <h2>3. Batman</h2>
+  <h2>4. Superman</h2>
+  <h2>5. Capitán América</h2>
+</div>
+
+<script>
+function mostrarTop5() {
+  document.getElementById("top5").style.display = "block";
+}
+</script>
+
+
+
+
+
+
